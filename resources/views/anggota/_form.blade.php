@@ -58,6 +58,89 @@
     </div>
 </div>
 
+@php
+    $linkedUser = $anggota->pengguna ?? null;
+    $hasLinkedAccount = $linkedUser !== null;
+    $createAccountChecked = (bool) old('buat_akun', $errors->has('account_username') || $errors->has('account_email') || $errors->has('account_password'));
+    $showAccountInputs = $hasLinkedAccount || $createAccountChecked;
+@endphp
+
+<div style="margin-top: 24px; padding: 18px 20px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc;">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom: 10px;">
+        <div>
+            <div style="font-weight:700; color:#1E3A5F; font-size:14.5px;">Akun Login Portal Perpustakaan (Guru / Siswa)</div>
+            <div style="font-size:12.5px; color:var(--text-muted); margin-top:2px;">
+                Pendaftaran mandiri dinonaktifkan. Akun Guru dan Siswa dikelola langsung oleh Admin/Petugas.
+            </div>
+        </div>
+        @if($hasLinkedAccount)
+            <span class="badge {{ $linkedUser->status === 'aktif' ? 'badge-success' : 'badge-neutral' }}">
+                Akun Terhubung: @<span>{{ $linkedUser->username }}</span> ({{ strtoupper($linkedUser->role) }})
+            </span>
+        @endif
+    </div>
+
+    <div id="staff_account_notice" style="display:none; font-size:12.5px; color:#92400e; background:#fef3c7; border:1px solid #fde68a; padding:10px 12px; border-radius:8px;">
+        Anggota bertipe <strong>Staff / Karyawan</strong> tidak memiliki akses akun portal Guru/Siswa.
+    </div>
+
+    <div id="portal_account_wrapper">
+        @if(! $hasLinkedAccount)
+            <label style="display:inline-flex; align-items:center; gap:9px; font-size:13.5px; font-weight:600; color:var(--text); cursor:pointer; margin-top:4px;">
+                <input type="checkbox" id="buat_akun" name="buat_akun" value="1"
+                       @checked($createAccountChecked)
+                       onchange="togglePortalAccountFields()"
+                       style="width:16px; height:16px; accent-color:#1E3A5F;">
+                Buatkan akun login portal perpustakaan untuk anggota ini
+            </label>
+            @error('buat_akun') <div class="err" style="margin-top:6px;">{{ $message }}</div> @enderror
+        @endif
+
+        <div id="portal_account_fields" class="form-grid" style="margin-top: 14px; display: {{ $showAccountInputs ? 'grid' : 'none' }};">
+            <div class="field">
+                <label for="account_username">Username Login (NIS / NIP)</label>
+                <input class="input" type="text" id="account_username" name="account_username"
+                       value="{{ old('account_username', $linkedUser->username ?? '') }}"
+                       placeholder="Kosongkan untuk otomatis memakai NIS/NIP"
+                       maxlength="50" autocomplete="off">
+                <div class="hint">Dipakai saat login. Jika dikosongkan saat membuat akun baru, otomatis memakai Nomor Induk.</div>
+                @error('account_username') <div class="err">{{ $message }}</div> @enderror
+            </div>
+
+            <div class="field">
+                <label for="account_email">Email Akun (Opsional)</label>
+                <input class="input" type="email" id="account_email" name="account_email"
+                       value="{{ old('account_email', $linkedUser->email ?? '') }}"
+                       placeholder="contoh@sdn1bantar.sch.id"
+                       maxlength="255" autocomplete="off">
+                <div class="hint">Opsional. Dapat juga digunakan untuk login di halaman masuk.</div>
+                @error('account_email') <div class="err">{{ $message }}</div> @enderror
+            </div>
+
+            <div class="field" style="grid-column: 1 / -1;">
+                <label for="account_password">
+                    @if($hasLinkedAccount)
+                        Reset Password Akun (Opsional)
+                    @else
+                        Password Awal Akun <span id="account_password_req" style="color:var(--danger)">*</span>
+                    @endif
+                </label>
+                <input class="input" type="password" id="account_password" name="account_password"
+                       placeholder="{{ $hasLinkedAccount ? 'Kosongkan jika tidak ingin mengubah password saat ini' : 'Minimal 6 karakter untuk login pertama' }}"
+                       autocomplete="new-password">
+                <div class="hint">
+                    @if($hasLinkedAccount)
+                        Isi minimal 6 karakter hanya jika Admin/Petugas ingin mereset password pengguna ini.
+                    @else
+                        Password akan dienkripsi aman (Bcrypt) saat disimpan.
+                    @endif
+                </div>
+                @error('account_password') <div class="err">{{ $message }}</div> @enderror
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="form-actions" style="margin-top:24px; padding-top:16px; border-top:1px solid var(--border);">
     <button class="btn btn-primary" type="submit">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
@@ -67,6 +150,8 @@
 </div>
 
 <script>
+    const hasLinkedAccount = @json($hasLinkedAccount);
+
     function toggleKelasField() {
         const tipe = document.getElementById('tipe_anggota').value;
         const wrap = document.getElementById('wrap_kelas');
@@ -82,6 +167,40 @@
             input.value = '';
             if (req) req.style.display = 'none';
         }
+        togglePortalAccountFields();
     }
-    document.addEventListener('DOMContentLoaded', toggleKelasField);
+
+    function togglePortalAccountFields() {
+        const tipe = document.getElementById('tipe_anggota').value;
+        const wrapper = document.getElementById('portal_account_wrapper');
+        const staffNotice = document.getElementById('staff_account_notice');
+        const checkbox = document.getElementById('buat_akun');
+        const fields = document.getElementById('portal_account_fields');
+        const passwordInput = document.getElementById('account_password');
+        const isStaff = tipe === 'staff';
+
+        if (isStaff && !hasLinkedAccount) {
+            wrapper.style.display = 'none';
+            staffNotice.style.display = 'block';
+            if (checkbox) checkbox.checked = false;
+        } else {
+            wrapper.style.display = 'block';
+            staffNotice.style.display = 'none';
+        }
+
+        const active = hasLinkedAccount || (checkbox && checkbox.checked && !isStaff);
+        if (fields) {
+            fields.style.display = active ? 'grid' : 'none';
+            fields.querySelectorAll('input').forEach(function (el) {
+                el.disabled = !active;
+            });
+        }
+        if (passwordInput && !hasLinkedAccount) {
+            passwordInput.required = active;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        toggleKelasField();
+    });
 </script>

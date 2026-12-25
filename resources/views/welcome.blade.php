@@ -1410,6 +1410,78 @@
             padding: 24px;
         }
 
+        .modal-top-split {
+            display: grid;
+            grid-template-columns: 142px 1fr;
+            gap: 20px;
+            align-items: start;
+            margin-bottom: 18px;
+        }
+
+        .modal-cover-box {
+            width: 142px;
+            height: 192px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 22px -12px rgba(30, 58, 95, 0.25);
+        }
+
+        .modal-cover-box::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 10px;
+            background: rgba(30, 58, 95, 0.1);
+            z-index: 1;
+        }
+
+        .modal-cover-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .modal-cover-box.tone-forest { background: linear-gradient(135deg, #E8F6EF 0%, #D1EDE0 100%); color: #2D6A4F; }
+        .modal-cover-box.tone-terracotta { background: linear-gradient(135deg, #FDF0ED 0%, #F9D9D1 100%); color: #B43C25; }
+        .modal-cover-box.tone-ochre { background: linear-gradient(135deg, #FEF5E7 0%, #FDE4BD 100%); color: #B45309; }
+        .modal-cover-box.tone-sage { background: linear-gradient(135deg, #EEF6F2 0%, #D8EAE0 100%); color: #2D6A4F; }
+        .modal-cover-box.tone-navy { background: linear-gradient(135deg, #EEF4FF 0%, #DCE8FB 100%); color: #1E3A5F; }
+
+        .modal-cover-emblem {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 14px rgba(30, 58, 95, 0.1);
+        }
+
+        .modal-cover-emblem svg {
+            width: 28px;
+            height: 28px;
+            stroke: currentColor;
+            stroke-width: 1.9;
+            fill: none;
+        }
+
+        .modal-badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
         .modal-category-chip {
             display: inline-flex;
             align-items: center;
@@ -1421,97 +1493,91 @@
             padding: 4px 11px;
             font-size: 11.5px;
             font-weight: 700;
-            margin-bottom: 10px;
+        }
+
+        .modal-status-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border-radius: var(--radius-full);
+            padding: 4px 11px;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .modal-status-chip.available {
+            background: #E6F4EC;
+            color: #1B5E3F;
+        }
+
+        .modal-status-chip.unavailable {
+            background: #FEE2E2;
+            color: #B91C1C;
         }
 
         .modal-book-title {
-            font-size: 21px;
+            font-size: 20px;
             font-weight: 900;
             color: var(--navy);
             line-height: 1.28;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
         }
 
         .modal-book-author {
             font-size: 13.5px;
             color: var(--muted);
             font-weight: 600;
-            margin-bottom: 16px;
+            margin-bottom: 12px;
+        }
+
+        .modal-quick-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .modal-quick-tag {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--navy);
+            background: var(--bg-cream);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 4px 9px;
         }
 
         .modal-synopsis-box {
             background: var(--surface-soft);
             border-left: 4px solid var(--forest);
             border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-            padding: 13px 16px;
-            margin-bottom: 18px;
+            padding: 14px 16px;
         }
 
         .modal-synopsis-label {
-            font-size: 11px;
-            font-weight: 700;
+            font-size: 11.5px;
+            font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             color: var(--forest);
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
 
         .modal-synopsis-text {
             font-size: 13.5px;
             color: var(--ink);
-            line-height: 1.6;
+            line-height: 1.65;
+            white-space: pre-line;
         }
 
-        .modal-meta-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 18px;
-        }
-
-        .modal-meta-card {
-            background: var(--bg-cream);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            padding: 11px 13px;
-        }
-
-        .meta-field-label {
-            color: var(--muted);
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            margin-bottom: 3px;
-        }
-
-        .meta-field-val {
-            font-size: 13.5px;
-            font-weight: 700;
-            color: var(--navy);
-        }
-
-        .modal-notice-box {
-            background: var(--ochre-soft);
-            border: 1px solid var(--ochre-border);
-            border-radius: var(--radius-sm);
-            padding: 12px 15px;
-            font-size: 12.5px;
-            color: #78350F;
-            line-height: 1.55;
-            display: flex;
-            gap: 10px;
-            align-items: flex-start;
-        }
-
-        .modal-notice-box svg {
-            width: 17px;
-            height: 17px;
-            stroke: #B45309;
-            stroke-width: 2;
-            fill: none;
-            flex-shrink: 0;
-            margin-top: 2px;
+        @media (max-width: 560px) {
+            .modal-top-split {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                text-align: center;
+            }
+            .modal-badge-row, .modal-quick-meta {
+                justify-content: center;
+            }
         }
 
         /* ── RESPONSIVE ───────────────────────────────────── */
@@ -2142,47 +2208,26 @@
             </div>
 
             <div class="modal-body-content">
-                <span class="modal-category-chip" id="modalBookCategory">Kategori</span>
-                <h3 class="modal-book-title" id="modalBookTitle">Judul Buku</h3>
-                <div class="modal-book-author" id="modalBookAuthor">Penulis</div>
+                <div class="modal-top-split">
+                    <div class="modal-cover-box tone-navy" id="modalBookCover"></div>
+                    <div>
+                        <div class="modal-badge-row">
+                            <span class="modal-category-chip" id="modalBookCategory">Kategori</span>
+                            <span class="modal-status-chip available" id="modalBookStatusBadge">Tersedia</span>
+                        </div>
+                        <h3 class="modal-book-title" id="modalBookTitle">Judul Buku</h3>
+                        <div class="modal-book-author" id="modalBookAuthor">Penulis</div>
+                        <div class="modal-quick-meta">
+                            <span class="modal-quick-tag" id="modalBookCode">-</span>
+                            <span class="modal-quick-tag" id="modalBookShelf">-</span>
+                            <span class="modal-quick-tag" id="modalBookPublisherYear">-</span>
+                        </div>
+                    </div>
+                </div>
 
                 <div class="modal-synopsis-box">
-                    <div class="modal-synopsis-label">Sinopsis Singkat</div>
-                    <p class="modal-synopsis-text" id="modalBookSynopsis">-</p>
-                </div>
-
-                <div class="modal-meta-grid">
-                    <div class="modal-meta-card">
-                        <div class="meta-field-label">Lokasi Rak</div>
-                        <div class="meta-field-val" id="modalBookShelf">-</div>
-                    </div>
-                    <div class="modal-meta-card">
-                        <div class="meta-field-label">Kode Buku</div>
-                        <div class="meta-field-val" id="modalBookCode">-</div>
-                    </div>
-                    <div class="modal-meta-card">
-                        <div class="meta-field-label">Penerbit</div>
-                        <div class="meta-field-val" id="modalBookPublisher">-</div>
-                    </div>
-                    <div class="modal-meta-card">
-                        <div class="meta-field-label">Tahun Terbit</div>
-                        <div class="meta-field-val" id="modalBookYear">-</div>
-                    </div>
-                    <div class="modal-meta-card" style="grid-column: 1 / -1;">
-                        <div class="meta-field-label">Status Peminjaman</div>
-                        <div class="meta-field-val" id="modalBookBorrowStatus">-</div>
-                    </div>
-                </div>
-
-                <div class="modal-notice-box">
-                    <svg viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <line x1="12" y1="16" x2="12" y2="12"></line>
-                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                    </svg>
-                    <div>
-                        Ingin meminjam buku ini? Kunjungi ruang perpustakaan pada jam layanan, cari di <strong><span id="modalNoticeShelf">rak buku</span></strong>, lalu temui petugas dengan menyebutkan Nomor Induk Siswa (NIS).
-                    </div>
+                    <div class="modal-synopsis-label">Isi / Abstrak</div>
+                    <p class="modal-synopsis-text" id="modalBookSynopsis">Abstrak belum tersedia.</p>
                 </div>
             </div>
         </div>
@@ -2580,20 +2625,38 @@
             function openBookDetailModal(book) {
                 if (!bookModal) return;
 
+                const coverEl = document.getElementById('modalBookCover');
+                if (coverEl) {
+                    const tone = book.cover_tone || 'navy';
+                    coverEl.className = `modal-cover-box tone-${tone}`;
+                    if (book.cover_url) {
+                        coverEl.innerHTML = `<img src="${escapeHtml(book.cover_url)}" alt="Sampul ${escapeHtml(book.judul || '')}">`;
+                    } else {
+                        const iconSvg = coverIconMap[book.cover_icon] || coverIconMap.book;
+                        coverEl.innerHTML = `<div class="modal-cover-emblem" aria-hidden="true">${iconSvg}</div>`;
+                    }
+                }
+
                 document.getElementById('modalBookCategory').textContent = book.kategori || 'Umum';
+
+                const statusEl = document.getElementById('modalBookStatusBadge');
+                if (statusEl) {
+                    statusEl.textContent = book.status_badge || (book.tersedia ? 'Tersedia' : 'Sedang Dipinjam');
+                    statusEl.className = `modal-status-chip ${book.tersedia ? 'available' : 'unavailable'}`;
+                }
+
                 document.getElementById('modalBookTitle').textContent = book.judul || '-';
                 document.getElementById('modalBookAuthor').textContent = `Penulis: ${book.penulis || '-'}`;
-                document.getElementById('modalBookSynopsis').textContent = book.sinopsis || '-';
-                document.getElementById('modalBookShelf').textContent = book.lokasi_rak || '-';
                 document.getElementById('modalBookCode').textContent = book.kode_buku || '-';
-                document.getElementById('modalBookPublisher').textContent = book.penerbit || '-';
-                document.getElementById('modalBookYear').textContent = book.tahun_terbit || '-';
+                document.getElementById('modalBookShelf').textContent = book.lokasi_rak || '-';
 
-                const borrowEl = document.getElementById('modalBookBorrowStatus');
-                borrowEl.textContent = book.status_peminjaman || '-';
-                borrowEl.style.color = book.tersedia ? 'var(--forest)' : '#B45309';
+                const pubYear = [book.penerbit, book.tahun_terbit]
+                    .filter(val => val && val !== '—')
+                    .join(' · ');
+                document.getElementById('modalBookPublisherYear').textContent = pubYear || 'Koleksi Perpustakaan';
 
-                document.getElementById('modalNoticeShelf').textContent = book.lokasi_rak || 'rak buku';
+                document.getElementById('modalBookSynopsis').textContent =
+                    book.abstrak || book.sinopsis || 'Abstrak belum tersedia.';
 
                 bookModal.classList.add('active');
                 document.body.style.overflow = 'hidden';

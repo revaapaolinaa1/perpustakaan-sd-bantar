@@ -26,9 +26,16 @@ class Buku extends Model
         'penulis',
         'penerbit',
         'tahun_terbit',
+        'abstrak',
+        'cover',
         'jumlah_total',
         'jumlah_tersedia',
     ];
+
+    public function getRouteKeyName(): string
+    {
+        return 'id_buku';
+    }
 
     protected function casts(): array
     {

@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\Buku;
 use App\Models\Kategori;
+use App\Models\Pengguna;
+use Database\Seeders\PenggunaSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -155,5 +157,64 @@ class LandingPageTest extends TestCase
             ->assertSee('Tersedia (2 Eksemplar)')
             ->assertSee('Buku Sedang Dipinjam')
             ->assertSee('3');
+    }
+
+    public function test_book_abstract_modal_payload_and_fallback_work_across_public_and_member_catalogs(): void
+    {
+        $this->seed(PenggunaSeeder::class);
+        $admin = Pengguna::where('username', 'admin')->firstOrFail();
+        $guru = Pengguna::where('username', 'guru1')->firstOrFail();
+        $siswa = Pengguna::where('username', 'siswa1')->firstOrFail();
+
+        $category = Kategori::create(['nama_kategori' => 'Cerita Rakyat']);
+
+        // Admin menambahkan buku dengan Isi / Abstrak lewat form Manajemen Buku
+        $this->actingAs($admin)->post(route('books.store'), [
+            'id_kategori' => $category->id_kategori,
+            'kode_buku' => 'CRT-200',
+            'judul' => 'Kancil dan Buaya',
+            'penulis' => 'Nusantara',
+            'penerbit' => 'Balai Pustaka',
+            'tahun_terbit' => 2024,
+            'jumlah_total' => 4,
+            'abstrak' => 'Kisah kecerdikan kancil saat menyeberangi sungai.',
+        ])->assertRedirect(route('books.index'));
+
+        Buku::create([
+            'id_kategori' => $category->id_kategori,
+            'kode_buku' => 'CRT-201',
+            'judul' => 'Buku Tanpa Abstrak',
+            'penulis' => 'Anonim',
+            'tahun_terbit' => 2023,
+            'jumlah_total' => 2,
+            'jumlah_tersedia' => 0,
+        ]);
+
+        // Katalog Publik (/) & JSON Endpoint
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Isi / Abstrak')
+            ->assertSee('Kisah kecerdikan kancil saat menyeberangi sungai.')
+            ->assertSee('Abstrak belum tersedia.')
+            ->assertDontSee(route('books.create'), false)
+            ->assertDontSee(route('peminjaman.index'), false);
+
+        $this->getJson(route('catalog.search', ['q' => 'Kancil']))
+            ->assertOk()
+            ->assertJsonPath('books.0.abstrak', 'Kisah kecerdikan kancil saat menyeberangi sungai.');
+
+        $this->getJson(route('catalog.search', ['q' => 'Tanpa Abstrak']))
+            ->assertOk()
+            ->assertJsonPath('books.0.abstrak', 'Abstrak belum tersedia.');
+
+        // Portal Siswa & Guru (/katalog)
+        foreach ([$siswa, $guru] as $member) {
+            $this->actingAs($member)
+                ->get(route('katalog.index'))
+                ->assertOk()
+                ->assertSee('Isi / Abstrak')
+                ->assertSee('Kisah kecerdikan kancil saat menyeberangi sungai.')
+                ->assertSee('Abstrak belum tersedia.');
+        }
     }
 }

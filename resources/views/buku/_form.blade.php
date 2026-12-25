@@ -67,6 +67,36 @@
         @endif
         @error('jumlah_total') <div class="err">{{ $message }}</div> @enderror
     </div>
+
+    <div class="field field-full">
+        <label for="abstrak">Isi / Abstrak Buku</label>
+        <textarea class="input" id="abstrak" name="abstrak" rows="4"
+                  placeholder="Ringkasan singkat isi buku untuk ditampilkan pada detail katalog..."
+                  maxlength="3000">{{ old('abstrak', $buku->abstrak ?? '') }}</textarea>
+        <div class="hint">Opsional. Ditampilkan di halaman katalog publik, portal Guru, dan portal Siswa.</div>
+        @error('abstrak') <div class="err">{{ $message }}</div> @enderror
+    </div>
+
+    <div class="field field-full">
+        <label for="cover">Gambar Sampul / Cover Buku (Opsional)</label>
+        @if(isset($buku) && $buku->cover)
+            <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--bg);">
+                <img src="{{ asset('storage/' . ltrim($buku->cover, '/')) }}"
+                     alt="Sampul {{ $buku->judul }}"
+                     style="width:54px; height:74px; object-fit:cover; border-radius:6px; border:1px solid var(--border);">
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                    <span style="font-size:12.5px; font-weight:600; color:var(--text);">Sampul saat ini terpasang</span>
+                    <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:500; color:var(--danger); cursor:pointer; margin:0;">
+                        <input type="checkbox" name="hapus_cover" value="1" style="width:auto;">
+                        <span>Hapus gambar sampul ini</span>
+                    </label>
+                </div>
+            </div>
+        @endif
+        <input class="input" type="file" id="cover" name="cover" accept="image/jpeg,image/png,image/webp">
+        <div class="hint">Format JPG, PNG, atau WEBP (maksimal 2 MB).</div>
+        @error('cover') <div class="err">{{ $message }}</div> @enderror
+    </div>
 </div>
 
 <div class="form-actions" style="margin-top:24px; padding-top:16px; border-top:1px solid var(--border);">

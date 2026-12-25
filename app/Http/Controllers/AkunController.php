@@ -6,9 +6,7 @@ use App\Models\Pengguna;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 
 class AkunController extends Controller
@@ -41,7 +39,7 @@ class AkunController extends Controller
         $user = Auth::user();
 
         $validated = $request->validate([
-            'name'  => ['nullable', 'string', 'max:255'],
+            'name' => ['nullable', 'string', 'max:255'],
             'email' => [
                 'nullable',
                 'email',
@@ -53,7 +51,7 @@ class AkunController extends Controller
         ]);
 
         $user->update([
-            'name'  => $validated['name'],
+            'name' => $validated['name'],
             'email' => $validated['email'],
         ]);
 
@@ -70,11 +68,11 @@ class AkunController extends Controller
 
         $validated = $request->validate([
             'current_password' => ['required', 'current_password'],
-            'password'         => ['required', 'string', 'min:6', 'confirmed'],
+            'password' => ['required', 'string', 'min:6', 'confirmed'],
         ], [
             'current_password.current_password' => 'Kata sandi saat ini tidak sesuai.',
-            'password.min'                     => 'Kata sandi baru minimal 6 karakter.',
-            'password.confirmed'               => 'Konfirmasi kata sandi baru tidak cocok.',
+            'password.min' => 'Kata sandi baru minimal 6 karakter.',
+            'password.confirmed' => 'Konfirmasi kata sandi baru tidak cocok.',
         ]);
 
         $user->update([
@@ -95,16 +93,16 @@ class AkunController extends Controller
     {
         $validated = $request->validate([
             'username' => ['required', 'string', 'max:50', 'alpha_dash', 'unique:users,username'],
-            'name'     => ['nullable', 'string', 'max:255'],
-            'email'    => ['nullable', 'email', 'max:255', 'unique:users,email'],
-            'role'     => ['required', 'string', 'in:admin,petugas'],
-            'status'   => ['required', 'string', 'in:aktif,nonaktif'],
+            'name' => ['nullable', 'string', 'max:255'],
+            'email' => ['nullable', 'email', 'max:255', 'unique:users,email'],
+            'role' => ['required', 'string', 'in:admin,petugas,guru,siswa'],
+            'status' => ['required', 'string', 'in:aktif,nonaktif'],
             'password' => ['required', 'string', 'min:6'],
         ], [
-            'username.required'   => 'Username wajib diisi.',
-            'username.unique'     => 'Username tersebut sudah terdaftar.',
+            'username.required' => 'Username wajib diisi.',
+            'username.unique' => 'Username tersebut sudah terdaftar.',
             'username.alpha_dash' => 'Username hanya boleh huruf, angka, strip, dan garis bawah.',
-            'password.min'        => 'Password minimal 6 karakter.',
+            'password.min' => 'Password minimal 6 karakter.',
         ]);
 
         Pengguna::create($validated);
@@ -118,10 +116,10 @@ class AkunController extends Controller
     public function updateUser(Request $request, Pengguna $user): RedirectResponse
     {
         $validated = $request->validate([
-            'name'     => ['nullable', 'string', 'max:255'],
-            'email'    => ['nullable', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
-            'role'     => ['required', 'string', 'in:admin,petugas'],
-            'status'   => ['required', 'string', 'in:aktif,nonaktif'],
+            'name' => ['nullable', 'string', 'max:255'],
+            'email' => ['nullable', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
+            'role' => ['required', 'string', 'in:admin,petugas,guru,siswa'],
+            'status' => ['required', 'string', 'in:aktif,nonaktif'],
             'password' => ['nullable', 'string', 'min:6'],
         ]);
 
@@ -136,13 +134,13 @@ class AkunController extends Controller
         }
 
         $updateData = [
-            'name'   => $validated['name'],
-            'email'  => $validated['email'],
-            'role'   => $validated['role'],
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'role' => $validated['role'],
             'status' => $validated['status'],
         ];
 
-        if (!empty($validated['password'])) {
+        if (! empty($validated['password'])) {
             $updateData['password'] = $validated['password'];
         }
 

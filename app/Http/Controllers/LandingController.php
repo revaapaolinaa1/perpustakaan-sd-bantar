@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class LandingController extends Controller
@@ -202,6 +203,7 @@ class LandingController extends Controller
         $tersedia = (int) $book->jumlah_tersedia;
         $dipinjam = max(0, $total - $tersedia);
         $lokasiRak = $this->resolveShelfLocation($book->kode_buku, $kategoriNama);
+        $abstrak = filled($book->abstrak) ? trim((string) $book->abstrak) : 'Abstrak belum tersedia.';
 
         return [
             'id_buku' => $book->id_buku,
@@ -219,7 +221,8 @@ class LandingController extends Controller
             'tersedia' => $tersedia > 0,
             'status_badge' => $tersedia > 0 ? "Tersedia ({$tersedia} Eksemplar)" : 'Sedang Dipinjam',
             'status_peminjaman' => $this->formatBorrowStatus($tersedia, $total, $dipinjam),
-            'sinopsis' => $this->buildShortSynopsis($book->judul, $book->penulis, $kategoriNama, $book->penerbit, $book->tahun_terbit),
+            'abstrak' => $abstrak,
+            'sinopsis' => $abstrak,
             'cover_tone' => $this->resolveCoverTone($kategoriNama),
             'cover_icon' => $this->resolveCoverIconKey($kategoriNama),
             'cover_url' => $this->resolveCoverUrl($book),
@@ -246,7 +249,7 @@ class LandingController extends Controller
             return asset($cleanRelative);
         }
 
-        if (file_exists(public_path('storage/'.$cleanRelative))) {
+        if (file_exists(public_path('storage/'.$cleanRelative)) || Storage::disk('public')->exists($cleanRelative)) {
             return asset('storage/'.$cleanRelative);
         }
 

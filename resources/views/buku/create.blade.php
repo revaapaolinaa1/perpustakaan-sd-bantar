@@ -4,7 +4,7 @@
 @section('page-description', 'Masukkan detail koleksi buku baru ke database perpustakaan.')
 @section('content')
 <section class="panel">
-    <form action="{{ route('books.store') }}" method="POST">
+    <form action="{{ route('books.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
         @include('buku._form', ['submitLabel' => 'Simpan Buku'])
     </form>

@@ -160,6 +160,9 @@
                                 @else
                                     NIP/ID: <strong>{{ $anggota->nomor_induk }}</strong>
                                 @endif
+                                @if($anggota->pengguna)
+                                    · <span style="color:#1E3A5F; font-weight:600;">Akun: @<span>{{ $anggota->pengguna->username }}</span></span>
+                                @endif
                             </div>
                         </td>
                         <td>

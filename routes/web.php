@@ -6,11 +6,13 @@ use App\Http\Controllers\AnggotaController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BukuController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PeminjamanController;
 use App\Http\Controllers\PengembalianController;
+use App\Http\Controllers\RiwayatTransaksiController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LandingController::class, 'index'])->name('home');
@@ -23,6 +25,13 @@ Route::middleware('guest')->group(function () {
 
     Route::post('/login', [AuthController::class, 'login'])
         ->name('login.authenticate');
+});
+
+// Fitur yang dapat diakses seluruh pengguna aktif (Admin, Petugas, Guru, Siswa)
+Route::middleware(['auth', 'role:admin,petugas,guru,siswa'])->group(function () {
+    Route::get('/katalog', [KatalogController::class, 'index'])->name('katalog.index');
+    Route::get('/riwayat-transaksi', [RiwayatTransaksiController::class, 'index'])->name('riwayat.index');
+    Route::get('/riwayat-transaksi/{peminjaman}', [RiwayatTransaksiController::class, 'show'])->name('riwayat.show');
 });
 
 // Seluruh modul dashboard dilindungi otentikasi dan otorisasi role di level server

@@ -225,8 +225,12 @@
                             <td>
                                 @if($u->role === 'admin')
                                     <span class="badge badge-success">Admin</span>
-                                @else
+                                @elseif($u->role === 'petugas')
                                     <span class="badge badge-info">Petugas</span>
+                                @elseif($u->role === 'guru')
+                                    <span class="badge badge-warning">Guru</span>
+                                @else
+                                    <span class="badge badge-neutral">Siswa</span>
                                 @endif
                             </td>
                             <td>{{ $u->email ?? '—' }}</td>
@@ -287,6 +291,8 @@
                             <select class="select" id="add_role" name="role" required>
                                 <option value="petugas" selected>Petugas Perpustakaan</option>
                                 <option value="admin">Administrator</option>
+                                <option value="guru">Guru</option>
+                                <option value="siswa">Siswa</option>
                             </select>
                         </div>
 
@@ -354,6 +360,8 @@
                             <select class="select" id="edit_role" name="role" required>
                                 <option value="petugas">Petugas</option>
                                 <option value="admin">Administrator</option>
+                                <option value="guru">Guru</option>
+                                <option value="siswa">Siswa</option>
                             </select>
                         </div>
 

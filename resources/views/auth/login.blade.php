@@ -784,7 +784,7 @@
                             <input type="checkbox" name="remember" value="1">
                             <span>Ingat saya</span>
                         </label>
-                        <span class="help-text">Akses khusus admin &amp; petugas</span>
+                        <span class="help-text">Portal Admin, Petugas, Guru &amp; Siswa</span>
                     </div>
 
                     <button type="submit" class="submit-button">
@@ -798,7 +798,7 @@
                         <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
                         <path d="m9 12 2 2 4-4"/>
                     </svg>
-                    <span>Akses terbatas untuk admin dan petugas perpustakaan SD Negeri 1 Bantar.</span>
+                    <span>Masuk sesuai akun Admin, Petugas, Guru, atau Siswa Perpustakaan SD Negeri 1 Bantar.</span>
                 </div>
             </div>
         </section>

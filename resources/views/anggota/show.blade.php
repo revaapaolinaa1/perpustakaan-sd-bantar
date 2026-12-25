@@ -126,6 +126,16 @@
                 </span>
             </div>
             <div class="detail-row">
+                <span class="detail-label">Akun Portal</span>
+                <span class="detail-value">
+                    @if($anggota->pengguna)
+                        <span class="badge badge-info">@<span>{{ $anggota->pengguna->username }}</span></span>
+                    @else
+                        <span class="muted">Belum dibuat</span>
+                    @endif
+                </span>
+            </div>
+            <div class="detail-row">
                 <span class="detail-label">Terdaftar Sejak</span>
                 <span class="detail-value">{{ $anggota->created_at ? $anggota->created_at->translatedFormat('d M Y') : '—' }}</span>
             </div>

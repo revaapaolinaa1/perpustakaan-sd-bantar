@@ -1,37 +1,60 @@
 <?php
 
 namespace App\Http\Controllers;
- 
+
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
 
 class AuthController extends Controller
 {
-    // Menampilkan halaman login
-    public function showLogin()
+    /**
+     * Tampilkan halaman login.
+     */
+    public function showLogin(): View
     {
         return view('auth.login');
     }
 
-    // Memproses login menggunakan username dan password
-    public function login(Request $request)
+    /**
+     * Memproses login menggunakan username/email dan password untuk seluruh role aktif.
+     */
+    public function login(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
             'username' => ['required', 'string'],
             'password' => ['required', 'string'],
         ]);
 
-        if (Auth::attempt([
-            'username' => $credentials['username'],
+        $identifier = trim($credentials['username']);
+        $remember = $request->boolean('remember');
+
+        $authenticated = Auth::attempt([
+            'username' => $identifier,
             'password' => $credentials['password'],
             'status' => 'aktif',
-        ])) {
+        ], $remember);
+
+        if (! $authenticated && filter_var($identifier, FILTER_VALIDATE_EMAIL)) {
+            $authenticated = Auth::attempt([
+                'email' => $identifier,
+                'password' => $credentials['password'],
+                'status' => 'aktif',
+            ], $remember);
+        }
+
+        if ($authenticated) {
             $request->session()->regenerate();
 
             $role = Auth::user()->role;
 
-            if ($role === 'admin' || $role === 'petugas') {
+            if (in_array($role, ['admin', 'petugas'], true)) {
                 return redirect()->route('dashboard');
+            }
+
+            if (in_array($role, ['guru', 'siswa'], true)) {
+                return redirect()->route('katalog.index');
             }
 
             Auth::logout();
@@ -48,8 +71,10 @@ class AuthController extends Controller
         ])->onlyInput('username');
     }
 
-    // Memproses logout
-    public function logout(Request $request)
+    /**
+     * Memproses logout.
+     */
+    public function logout(Request $request): RedirectResponse
     {
         Auth::logout();
 

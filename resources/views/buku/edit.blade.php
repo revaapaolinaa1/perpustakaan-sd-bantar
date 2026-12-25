@@ -4,7 +4,7 @@
 @section('page-description', 'Perbarui informasi buku yang dipilih.')
 @section('content')
 <section class="panel">
-    <form action="{{ route('books.update', $buku) }}" method="POST">
+    <form action="{{ route('books.update', ['book' => $book ?? $buku]) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
         @include('buku._form', ['submitLabel' => 'Simpan Perubahan'])
