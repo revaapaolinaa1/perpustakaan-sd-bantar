@@ -328,6 +328,10 @@
         margin-top: 2px;
     }
 
+    .whitespace-nowrap {
+        white-space: nowrap;
+    }
+
     /* Blok Tanda Tangan Resmi */
     .report-signatures {
         display: flex;
@@ -466,6 +470,10 @@
             line-height: 1.38 !important;
             word-break: break-word;
         }
+        .report-table .whitespace-nowrap {
+            white-space: nowrap !important;
+            word-break: normal !important;
+        }
         .report-signatures {
             margin-top: 20px !important;
             padding: 14px 16px 2px !important;
@@ -515,7 +523,7 @@
     <div class="report-controls-top">
         <div class="report-tabs">
             <a href="{{ route('laporan.index', ['tab' => 'peminjaman']) }}" class="report-tab-btn {{ $tab === 'peminjaman' ? 'active' : '' }}">
-                Laporan Sirkulasi (Peminjaman)
+                Laporan Sirkulasi
             </a>
             <a href="{{ route('laporan.index', ['tab' => 'pengembalian']) }}" class="report-tab-btn {{ $tab === 'pengembalian' ? 'active' : '' }}">
                 Laporan Pengembalian
@@ -541,15 +549,7 @@
     </div>
 
     <form class="report-filter-bar" action="{{ route('laporan.index') }}" method="GET">
-        <div class="filter-group" style="min-width: 240px;">
-            <label for="jenisLaporanSelect">Jenis Laporan</label>
-            <select class="select" id="jenisLaporanSelect" name="tab" onchange="this.form.submit()">
-                <option value="peminjaman" @selected($tab === 'peminjaman')>Laporan Sirkulasi (Peminjaman &amp; Pengembalian)</option>
-                <option value="pengembalian" @selected($tab === 'pengembalian')>Laporan Detail Pengembalian &amp; Denda</option>
-                <option value="buku" @selected($tab === 'buku')>Laporan Inventaris Koleksi Buku</option>
-                <option value="anggota" @selected($tab === 'anggota')>Laporan Data Anggota</option>
-            </select>
-        </div>
+        <input type="hidden" name="tab" value="{{ $tab }}">
 
         @if(in_array($tab, ['peminjaman', 'pengembalian']))
             <div class="filter-group">
@@ -721,7 +721,7 @@
                     <thead>
                         <tr>
                             <th style="width:38px;">No.</th>
-                            <th>ID Transaksi</th>
+                            <th class="whitespace-nowrap">ID Transaksi</th>
                             <th>Nama Peminjam</th>
                             <th>Buku Dipinjam</th>
                             <th>Tgl Pinjam</th>
@@ -745,7 +745,7 @@
                             @endphp
                             <tr>
                                 <td>{{ $dataPeminjaman->firstItem() + $loop->index }}</td>
-                                <td><strong>#PMJ-{{ str_pad($row->id_peminjaman, 5, '0', STR_PAD_LEFT) }}</strong></td>
+                                <td class="whitespace-nowrap"><strong>#PMJ-{{ str_pad($row->id_peminjaman, 5, '0', STR_PAD_LEFT) }}</strong></td>
                                 <td>
                                     <div><strong>{{ $row->anggota->nama ?? '—' }}</strong></div>
                                     <div class="muted">{{ $row->anggota->nomor_induk ?? '—' }} ({{ ucfirst($row->anggota->tipe_anggota ?? '—') }})</div>
@@ -780,7 +780,7 @@
                     <thead>
                         <tr>
                             <th style="width:38px;">No.</th>
-                            <th>ID Kembali</th>
+                            <th class="whitespace-nowrap">ID Kembali</th>
                             <th>Peminjam</th>
                             <th>Judul Buku</th>
                             <th>Tgl Kembali</th>
@@ -797,7 +797,7 @@
                             @endphp
                             <tr>
                                 <td>{{ $dataPengembalian->firstItem() + $loop->index }}</td>
-                                <td><strong>#RTN-{{ str_pad($row->id_pengembalian, 5, '0', STR_PAD_LEFT) }}</strong></td>
+                                <td class="whitespace-nowrap"><strong>#RTN-{{ str_pad($row->id_pengembalian, 5, '0', STR_PAD_LEFT) }}</strong></td>
                                 <td>
                                     <div><strong>{{ $pmj?->anggota?->nama ?? '—' }}</strong></div>
                                     <div class="muted">{{ $pmj?->anggota?->nomor_induk ?? '—' }}</div>
@@ -928,17 +928,15 @@
         <div class="report-signatures">
             <div class="sig-box">
                 <div>Mengetahui,</div>
-                <div class="sig-role">Kepala SD Negeri 1 Bantar</div>
+                <div class="sig-role">Kepala Sekolah</div>
                 <div class="sig-space"></div>
-                <div class="sig-name-line">&nbsp;</div>
-                <div class="sig-nip-line">NIP. ..........................................</div>
+                <div class="sig-name-line">Ibu Khusnul Khotimah, S.Pd., Gr.</div>
             </div>
             <div class="sig-box">
                 <div>Bantar, {{ $tanggalCetakId }}</div>
-                <div class="sig-role">Pengelola Perpustakaan</div>
+                <div class="sig-role">Petugas Perpustakaan</div>
                 <div class="sig-space"></div>
-                <div class="sig-name-line">{{ auth()->user()->name ?? auth()->user()->username ?? '........................................' }}</div>
-                <div class="sig-nip-line">NIP. ..........................................</div>
+                <div class="sig-name-line">{{ auth()->user()->name ?? auth()->user()->username ?? 'Petugas Perpustakaan' }}</div>
             </div>
         </div>
     </div>
