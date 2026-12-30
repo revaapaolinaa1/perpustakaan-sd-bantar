@@ -8,8 +8,39 @@
 <style>
     .return-form-grid {
         display: grid;
-        grid-template-columns: 1.1fr 0.9fr;
+        grid-template-columns: 1.08fr 0.92fr;
         gap: 24px;
+        align-items: start;
+    }
+    .page-action-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+    }
+    .page-action-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--text-muted);
+    }
+    .active-count-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 11px;
+        border-radius: 99px;
+        background: var(--info-bg);
+        color: var(--info);
+        font-size: 12px;
+        font-weight: 700;
+    }
+    .active-count-pill.empty {
+        background: var(--success-bg);
+        color: var(--success);
     }
     .form-card {
         background: var(--surface);
@@ -28,7 +59,228 @@
         border-bottom: 1px solid var(--border);
         display: flex;
         align-items: center;
+        justify-content: space-between;
         gap: 8px;
+    }
+    .card-title-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    /* ── ACTIVE LOANS LIST CARDS ────────────────────────── */
+    .active-list-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 16px 0 10px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+    }
+    .active-loan-list {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        max-height: 410px;
+        overflow-y: auto;
+        padding-right: 2px;
+    }
+    .active-loan-item {
+        display: block;
+        width: 100%;
+        text-align: left;
+        text-decoration: none;
+        background: #fafbfc;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 12px 13px;
+        cursor: pointer;
+        transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+    .active-loan-item:hover {
+        background: var(--accent-light);
+        border-color: var(--accent);
+        transform: translateY(-1px);
+    }
+    .active-loan-item.is-selected {
+        background: #f0f7f4;
+        border-color: #16a34a;
+        box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.12);
+    }
+    .ali-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 5px;
+    }
+    .ali-code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #1E3A5F;
+        background: #eef3fa;
+        padding: 2px 7px;
+        border-radius: 5px;
+    }
+    .ali-name {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.3;
+    }
+    .ali-sub {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 2px;
+    }
+    .ali-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 8px;
+        padding-top: 7px;
+        border-top: 1px dashed #e2e8f0;
+        font-size: 11.5px;
+        color: var(--text-muted);
+    }
+    .ali-meta strong {
+        color: var(--text);
+    }
+    .ali-badge {
+        display: inline-flex;
+        align-items: center;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 9px;
+        border-radius: 99px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    .ali-badge.late {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+    .ali-badge.today {
+        background: #fef3c7;
+        color: #b45309;
+    }
+    .ali-badge.active {
+        background: #e0f2fe;
+        color: #0369a1;
+    }
+    .list-empty-box {
+        text-align: center;
+        padding: 28px 18px;
+        border: 1px dashed #cbd5e1;
+        border-radius: var(--radius-sm);
+        background: #f8fafc;
+        margin-top: 12px;
+    }
+    .list-empty-icon {
+        width: 44px;
+        height: 44px;
+        margin: 0 auto 10px;
+        border-radius: 12px;
+        background: var(--success-bg);
+        color: var(--success);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .list-empty-box strong {
+        display: block;
+        font-size: 14px;
+        color: var(--text);
+        margin-bottom: 4px;
+    }
+    .list-empty-box p {
+        font-size: 12.5px;
+        color: var(--text-muted);
+        margin-bottom: 12px;
+    }
+    .fine-policy-strip {
+        margin-top: 16px;
+        padding: 10px 13px;
+        border-radius: var(--radius-sm);
+        background: #faf8f5;
+        border: 1px solid #e2dace;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: #1E3A5F;
+    }
+    .fine-policy-strip .policy-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+    }
+    .fine-policy-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #16a34a;
+        flex-shrink: 0;
+    }
+
+    /* ── GUIDE CARD (EMPTY RIGHT PANEL) ─────────────────── */
+    .guide-card-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 4px;
+    }
+    .guide-card-sub {
+        font-size: 12.5px;
+        color: var(--text-muted);
+        margin-bottom: 18px;
+    }
+    .guide-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+    .guide-step {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: var(--radius-sm);
+        background: #faf8f5;
+        border: 1px solid #e8e1d5;
+    }
+    .guide-step-num {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #1E3A5F;
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    .guide-step-body strong {
+        display: block;
+        font-size: 13.5px;
+        color: var(--text);
+        margin-bottom: 2px;
+    }
+    .guide-step-body span {
+        display: block;
+        font-size: 12.5px;
+        color: var(--text-muted);
+        line-height: 1.45;
     }
     .loan-summary-box {
         background: #f8fafc;
@@ -207,6 +459,20 @@
 
 @section('content')
 
+<div class="page-action-bar">
+    <div class="page-action-meta">
+        @if($activeLoans->isEmpty())
+            <span class="active-count-pill empty">● 0 Peminjaman Aktif</span>
+        @else
+            <span class="active-count-pill">● {{ $activeLoans->count() }} Peminjaman Aktif</span>
+        @endif
+        <span>Pilih transaksi di panel kiri untuk memproses pengembalian.</span>
+    </div>
+    <a href="{{ route('pengembalian.index') }}" class="btn btn-light btn-sm">
+        &larr; Kembali ke Daftar Pengembalian
+    </a>
+</div>
+
 @if($errors->any())
     <div class="flash error" style="margin-bottom: 20px;">
         <strong>Perhatian!</strong> Terjadi kesalahan dalam pemrosesan pengembalian:
@@ -226,12 +492,19 @@
         <div>
             <div class="form-card">
                 <div class="card-title">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;color:var(--accent);"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-                    <span>1. Pilih Transaksi Peminjaman</span>
+                    <div class="card-title-left">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;color:var(--accent);"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        <span>1. Pilih Transaksi Peminjaman</span>
+                    </div>
                 </div>
 
                 @php
-                    $loanOptionsPayload = $activeLoans->map(function ($loan) {
+                    $todayCarbon = \Carbon\Carbon::today();
+                    $sortedActiveLoans = $activeLoans->sortBy(function ($loan) {
+                        return $loan->batas_kembali ? $loan->batas_kembali->timestamp : PHP_INT_MAX;
+                    })->values();
+
+                    $loanOptionsPayload = $sortedActiveLoans->map(function ($loan) use ($todayCarbon) {
                         $kodeTransaksi = 'PMJ-' . str_pad((string) $loan->id_peminjaman, 5, '0', STR_PAD_LEFT);
                         $namaPeminjam = $loan->anggota->nama ?? 'Anggota';
                         $nomorInduk = $loan->anggota->nomor_induk ?? '-';
@@ -246,7 +519,22 @@
                             ->map(fn ($detail) => $detail->buku->kode_buku ?? '')
                             ->filter()
                             ->values();
-                        $isLoanLate = \Carbon\Carbon::today()->gt($loan->batas_kembali);
+
+                        $batas = \Carbon\Carbon::parse($loan->batas_kembali)->startOfDay();
+                        $isLoanLate = $todayCarbon->gt($batas);
+                        $isDueToday = $todayCarbon->isSameDay($batas);
+                        $lateDaysCount = $isLoanLate ? (int) abs($todayCarbon->diffInDays($batas)) : 0;
+
+                        if ($isLoanLate) {
+                            $statusKind = 'late';
+                            $statusText = "Terlambat {$lateDaysCount} hari";
+                        } elseif ($isDueToday) {
+                            $statusKind = 'today';
+                            $statusText = 'Jatuh Tempo Hari Ini';
+                        } else {
+                            $statusKind = 'active';
+                            $statusText = 'Aktif';
+                        }
 
                         return [
                             'id_peminjaman' => $loan->id_peminjaman,
@@ -257,6 +545,8 @@
                             'sisa_item' => $loan->detailPeminjaman->count(),
                             'buku_ringkas' => $judulBukuList->implode(', '),
                             'is_late' => $isLoanLate,
+                            'status_kind' => $statusKind,
+                            'status_text' => $statusText,
                             'batas_kembali' => $loan->batas_kembali->translatedFormat('d M Y'),
                             'label' => "#{$kodeTransaksi} — {$namaPeminjam} ({$nomorInduk})",
                             'search_blob' => strtolower(implode(' ', [
@@ -311,10 +601,57 @@
                     </div>
 
                     @if($activeLoans->isEmpty())
-                        <div class="hint" style="color: var(--warning);">Saat ini tidak ada transaksi peminjaman berjalan yang perlu dikembalikan.</div>
+                        <div class="list-empty-box">
+                            <div class="list-empty-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <strong>Semua buku sudah dikembalikan</strong>
+                            <p>Tidak ada transaksi peminjaman aktif yang menunggu pengembalian saat ini.</p>
+                            <a href="{{ route('peminjaman.create') }}" class="btn btn-primary btn-sm">
+                                + Catat Peminjaman Baru
+                            </a>
+                        </div>
                     @else
-                        <div class="hint">Ketik kode transaksi, nama peminjam, NIS/NIP, atau judul buku, lalu klik atau tekan Enter.</div>
+                        <div class="hint">Ketik kode transaksi, nama peminjam, NIS/NIP, atau judul buku, lalu klik kartu di bawah.</div>
+
+                        <div class="active-list-header">
+                            <span>Peminjaman Aktif</span>
+                            <span id="activeListCountLabel">
+                                Menampilkan {{ min($loanOptionsPayload->count(), 8) }} dari {{ $loanOptionsPayload->count() }}
+                            </span>
+                        </div>
+
+                        <div class="active-loan-list" id="activeLoanList">
+                            @foreach($loanOptionsPayload->take(8) as $item)
+                                @php
+                                    $isCardSelected = $selectedLoan && (int) $selectedLoan->id_peminjaman === (int) $item['id_peminjaman'];
+                                @endphp
+                                <a href="{{ $item['url'] }}" class="active-loan-item {{ $isCardSelected ? 'is-selected' : '' }}">
+                                    <div class="ali-top">
+                                        <span class="ali-code">#{{ $item['kode_transaksi'] }}</span>
+                                        <span class="ali-badge {{ $item['status_kind'] }}">{{ $item['status_text'] }}</span>
+                                    </div>
+                                    <div class="ali-name">{{ $item['nama_peminjam'] }}</div>
+                                    <div class="ali-sub">{{ $item['nomor_induk'] }} &middot; {{ $item['tipe_kelas'] }}</div>
+                                    <div class="ali-meta">
+                                        <span><strong>{{ $item['sisa_item'] }}</strong> buku</span>
+                                        <span>&middot;</span>
+                                        <span>Jatuh tempo: <strong>{{ $item['batas_kembali'] }}</strong></span>
+                                    </div>
+                                </a>
+                            @endforeach
+                        </div>
                     @endif
+
+                    <div class="fine-policy-strip">
+                        <div class="policy-left">
+                            <span class="fine-policy-dot" aria-hidden="true"></span>
+                            <span>Kebijakan Denda: <strong>Aktif</strong></span>
+                        </div>
+                        <span>Tarif: <strong>Rp 500</strong> / hari / buku</span>
+                    </div>
                 </div>
 
                 @if($selectedLoan)
@@ -450,14 +787,40 @@
                     </div>
                 </div>
             @else
-                <div class="form-card" style="text-align: center; padding: 48px 24px;">
-                    <div style="margin-bottom: 12px; color: var(--text-light); display: flex; justify-content: center;" aria-hidden="true">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" style="width:38px;height:38px;"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                <div class="form-card">
+                    <div class="card-title">
+                        <div class="card-title-left">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;color:var(--accent);"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                            <span>Panduan Proses Pengembalian</span>
+                        </div>
                     </div>
-                    <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 6px;">Pilih Transaksi Peminjaman</h3>
-                    <p style="color: var(--text-muted); font-size: 13px; max-width: 320px; margin: 0 auto;">
-                        Silakan pilih transaksi peminjaman aktif di sebelah kiri untuk melihat buku yang dipinjam dan memproses pengembaliannya.
-                    </p>
+
+                    <div class="guide-card-title">Siap Memproses Pengembalian Buku</div>
+                    <p class="guide-card-sub">Ikuti 3 langkah singkat berikut untuk mencatat pengembalian dengan rapi:</p>
+
+                    <div class="guide-steps">
+                        <div class="guide-step">
+                            <div class="guide-step-num">1</div>
+                            <div class="guide-step-body">
+                                <strong>Pilih transaksi peminjaman aktif</strong>
+                                <span>Klik salah satu kartu peminjaman di panel kiri atau cari berdasarkan kode, nama siswa/guru, NIS/NIP, atau judul buku.</span>
+                            </div>
+                        </div>
+                        <div class="guide-step">
+                            <div class="guide-step-num">2</div>
+                            <div class="guide-step-body">
+                                <strong>Periksa buku &amp; kondisi fisik</strong>
+                                <span>Pastikan judul dan jumlah eksemplar sesuai, lalu tentukan kondisi fisik buku (Baik, Rusak, atau Hilang).</span>
+                            </div>
+                        </div>
+                        <div class="guide-step">
+                            <div class="guide-step-num">3</div>
+                            <div class="guide-step-body">
+                                <strong>Cek denda &amp; simpan tanda terima</strong>
+                                <span>Periksa perhitungan denda otomatis jika terlambat, lalu simpan untuk memperbarui stok dan mencetak bukti tanda terima.</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             @endif
         </div>
@@ -477,9 +840,50 @@
         const clearBtn = document.getElementById('loan_clear_btn');
         const dropdown = document.getElementById('loan_dropdown');
         const syncInput = document.getElementById('selected_loan_sync');
+        const activeLoanListEl = document.getElementById('activeLoanList');
+        const activeListCountLabel = document.getElementById('activeListCountLabel');
+        const MAX_LIST_ITEMS = 8;
 
         if (!wrapper || !input || !dropdown) {
             return;
+        }
+
+        function renderActiveLoanCards(items) {
+            if (!activeLoanListEl) return;
+
+            const shown = items.slice(0, MAX_LIST_ITEMS);
+            if (activeListCountLabel) {
+                activeListCountLabel.textContent = items.length === 0
+                    ? '0 hasil'
+                    : `Menampilkan ${shown.length} dari ${items.length}`;
+            }
+
+            if (items.length === 0) {
+                activeLoanListEl.innerHTML = '<div class="ac-empty" style="border:1px dashed var(--border); border-radius:var(--radius-sm);">Tidak ada transaksi aktif yang cocok dengan kata kunci.</div>';
+                return;
+            }
+
+            activeLoanListEl.innerHTML = shown.map((item) => {
+                const isSelected = Number(selectedLoanId) === Number(item.id_peminjaman);
+                const badgeClass = item.status_kind || (item.is_late ? 'late' : 'active');
+                const badgeText = item.status_text || (item.is_late ? 'Terlambat' : 'Aktif');
+
+                return `
+                    <a href="${escapeHtml(item.url)}" class="active-loan-item ${isSelected ? 'is-selected' : ''}">
+                        <div class="ali-top">
+                            <span class="ali-code">#${escapeHtml(item.kode_transaksi)}</span>
+                            <span class="ali-badge ${escapeHtml(badgeClass)}">${escapeHtml(badgeText)}</span>
+                        </div>
+                        <div class="ali-name">${escapeHtml(item.nama_peminjam)}</div>
+                        <div class="ali-sub">${escapeHtml(item.nomor_induk)} &middot; ${escapeHtml(item.tipe_kelas)}</div>
+                        <div class="ali-meta">
+                            <span><strong>${escapeHtml(item.sisa_item)}</strong> buku</span>
+                            <span>&middot;</span>
+                            <span>Jatuh tempo: <strong>${escapeHtml(item.batas_kembali)}</strong></span>
+                        </div>
+                    </a>
+                `;
+            }).join('');
         }
 
         let filteredOptions = [...loanOptions];
@@ -593,6 +997,7 @@
             filteredOptions = filterLoans(input.value);
             highlightedIndex = filteredOptions.length > 0 ? 0 : -1;
             renderOptions();
+            renderActiveLoanCards(filteredOptions);
             openDropdown();
         });
 
@@ -653,6 +1058,7 @@
             filteredOptions = [...loanOptions];
             highlightedIndex = filteredOptions.length > 0 ? 0 : -1;
             renderOptions();
+            renderActiveLoanCards(filteredOptions);
             openDropdown();
             input.focus();
         });

@@ -26,7 +26,11 @@ class PengembalianComboboxTest extends TestCase
             ->get(route('pengembalian.create'))
             ->assertOk()
             ->assertSee('id="loan_search_input"', false)
-            ->assertSee('Belum ada transaksi peminjaman yang sedang berjalan');
+            ->assertSee('Kembali ke Daftar Pengembalian')
+            ->assertSee('Semua buku sudah dikembalikan')
+            ->assertSee('Catat Peminjaman Baru')
+            ->assertSee('Kebijakan Denda:')
+            ->assertSee('Panduan Proses Pengembalian');
     }
 
     public function test_pengembalian_create_renders_searchable_loan_payload_and_selected_summary(): void
@@ -64,11 +68,14 @@ class PengembalianComboboxTest extends TestCase
 
         $kodeTransaksi = 'PMJ-'.str_pad((string) $loan->id_peminjaman, 5, '0', STR_PAD_LEFT);
 
-        // Tanpa pilihan awal: memuat combobox searchable dengan kode, nama, NIS, dan judul buku
+        // Tanpa pilihan awal: memuat combobox searchable dengan kode, nama, NIS, judul buku, dan kartu Peminjaman Aktif
         $this->actingAs($petugas)
             ->get(route('pengembalian.create'))
             ->assertOk()
             ->assertSee('id="loanCombobox"', false)
+            ->assertSee('id="activeLoanList"', false)
+            ->assertSee('Peminjaman Aktif')
+            ->assertSee('Panduan Proses Pengembalian')
             ->assertSee($kodeTransaksi)
             ->assertSee($anggota->nama)
             ->assertSee($anggota->nomor_induk)
